@@ -18,6 +18,12 @@ checkout.on('completed', () => {
 await checkout.mount('#checkout')
 ```
 
+Keep the mounted container in a shared layout across client-side routes.
+To move the same checkout, call `checkout.moveTo('#next')` before removing
+the old container. If the browser cannot preserve the iframe, it returns
+`false` and leaves the checkout in place. Destroy the controller when the
+payment flow ends or the customer changes.
+
 Use the managed modal when Checkout should open above the current page:
 
 ```ts

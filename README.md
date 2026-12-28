@@ -149,6 +149,16 @@ await checkout.mount('#checkout')
 `loadInttegro()` returns `null` during server-side rendering. Initialize and
 mount Checkout only in browser code.
 
+For client-side navigation, keep the mounted checkout in a persistent layout.
+If the next route needs a different container, call `checkout.moveTo('#next')`
+while both containers are still in the document. A `true` result means the
+same iframe is in place with its input intact. If the browser cannot move it
+without reloading, the method returns `false` and leaves the original in place.
+Keep that container mounted. A full page load requires a new mount.
+
+Reuse a controller only for the same payment flow. Call `checkout.destroy()`
+when the flow ends or the customer changes.
+
 For a Buy link, use its public Purchase Intent instead of creating an Order:
 
 ```ts

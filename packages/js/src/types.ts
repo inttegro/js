@@ -450,6 +450,16 @@ export interface CheckoutController {
    */
   mount(target: string | HTMLElement): Promise<void>
   /**
+   * Transfers the live inline checkout to another container in this document
+   * without reloading the iframe. Call before removing the old container.
+   * Returns false if a state-preserving move is unavailable. In that case keep
+   * the current container mounted. Never use a new checkout to retry a payment
+   * that is in progress.
+   *
+   * @throws {@link InttegroCheckoutError} with `target_not_found` for a missing target.
+   */
+  moveTo(target: string | HTMLElement): boolean
+  /**
    * Presents Checkout in an Inttegro-managed modal and waits until it is ready.
    *
    * No target element or application modal is required. The runtime owns the
